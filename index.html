@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE - 輝く素肌へ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #d4748a;
+      --gold-light: #f0b8c4;
+      --dark: #3a1f27;
+      --gray: #7a5a62;
+      --bg-light: #fff0f3;
+    }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      color: var(--dark);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,116,138,0.2);
+    }
+
+    .logo {
+      font-size: 26px;
+      letter-spacing: 6px;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    nav a {
+      margin-left: 36px;
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe0e8 0%, #fff0f3 50%, #ffd6e4 100%);
+      display: flex;
+      align-items: stretch;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,116,138,0.12), transparent 70%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,116,138,0.08), transparent 70%);
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 560px;
+      z-index: 1;
+      padding: 140px 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 6px 18px;
+      margin-bottom: 32px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.3;
+      font-weight: 300;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 2;
+      color: var(--gray);
+      margin-bottom: 48px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      padding: 18px 52px;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+
+    .btn-primary:hover::after { transform: translateX(0); }
+
+    .hero-image {
+      flex: 0 0 58%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== NUMBERS ===== */
+    .numbers {
+      background: var(--dark);
+      padding: 70px 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .number-item {
+      text-align: center;
+    }
+
+    .number-item .num {
+      font-size: 52px;
+      color: var(--gold);
+      font-weight: 200;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .number-item .unit {
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .number-item .label {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 3px;
+      margin-top: 10px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .numbers-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(212,116,138,0.3);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      background: var(--bg-light);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 48px 36px;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(212,116,138,0.15);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--gold-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--gray);
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .product-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto 70px;
+    }
+
+    .product-featured-img {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(212,116,138,0.18);
+    }
+
+    .product-featured-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .product-featured-content h3 {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .product-featured-content p {
+      font-size: 15px;
+      line-height: 2;
+      color: var(--gray);
+      margin-bottom: 32px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .product-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      border: 1px solid var(--gold-light);
+      color: var(--gold);
+      padding: 5px 14px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .product-set-price {
+      font-size: 26px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .product-set-price span {
+      font-size: 14px;
+      color: var(--gray);
+      margin-left: 6px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .product-set-note {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(212,116,138,0.15);
+      padding: 28px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 16px 48px rgba(212,116,138,0.15);
+      transform: translateY(-4px);
+    }
+
+    .product-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 10px;
+      padding: 4px 12px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .product-card h3 {
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .product-card .product-desc {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 16px;
+      line-height: 1.8;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .product-price {
+      font-size: 20px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .product-price span {
+      font-size: 13px;
+      color: var(--gray);
+      margin-left: 4px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      color: #fff;
+    }
+
+    .testimonials .section-title {
+      color: #fff;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      border: 1px solid rgba(212,116,138,0.3);
+      padding: 40px 32px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px; left: 24px;
+      font-size: 60px;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card p {
+      font-size: 14px;
+      line-height: 2;
+      color: #ccc;
+      margin-bottom: 24px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    /* ===== INGREDIENTS ===== */
+    .ingredients {
+      background: var(--bg-light);
+    }
+
+    .ingredients-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .ingredients-visual {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe0ea, #ffd6e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 30px 80px rgba(212,116,138,0.2);
+    }
+
+    .ingredients-circle {
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,169,110,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .ingredients-circle-text {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .ingredients-circle-sub {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .ingredients-content .section-label,
+    .ingredients-content .section-title {
+      text-align: left;
+    }
+
+    .ingredients-list {
+      list-style: none;
+    }
+
+    .ingredients-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(212,116,138,0.2);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .ingredients-list li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 10px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .ingredients-list strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      font-family: 'Hiragino Mincho ProN', serif;
+    }
+
+    .ingredients-list span {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #d4748a, #f0a0b8);
+      text-align: center;
+      padding: 120px 60px;
+    }
+
+    .cta h2 {
+      font-size: 40px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .cta p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 50px;
+      letter-spacing: 2px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--gold);
+      padding: 18px 52px;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-white:hover {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .btn-outline-white {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.8);
+      color: #fff;
+      padding: 16px 52px;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo { font-size: 20px; }
+
+    footer p {
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+
+    footer nav a {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    footer nav a:hover { color: var(--gold); }
+
+    /* ===== FADE IN ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      header { padding: 20px 30px; }
+      nav { display: none; }
+
+      .hero { padding: 120px 30px 60px; flex-direction: column; }
+      .hero h1 { font-size: 36px; }
+      .hero-image { position: static; width: 100%; height: 280px; margin-top: 40px; border-radius: 20px; }
+
+      .numbers { padding: 50px 30px; flex-direction: column; gap: 30px; }
+      .numbers-divider { width: 60px; height: 1px; }
+
+      section { padding: 70px 30px; }
+      .features-grid,
+      .products-grid,
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .product-featured { grid-template-columns: 1fr; gap: 32px; }
+      .ingredients-inner { grid-template-columns: 1fr; }
+      .cta { padding: 80px 30px; }
+      .cta h2 { font-size: 28px; }
+      footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">LUMIÈRE</div>
+    <nav>
+      <a href="#features">特長</a>
+      <a href="#products">商品</a>
+      <a href="#ingredients">成分</a>
+      <a href="#reviews">口コミ</a>
+      <a href="#cta">購入する</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">PREMIUM SKINCARE</div>
+      <h1>素肌が、<span>あなたの宝石に。</span></h1>
+      <p>
+        厳選された天然成分と最先端の美容技術が融合。<br>
+        毎日のスキンケアを、至高のひとときへ。<br>
+        LUMIÈREは、輝く素肌へと導きます。
+      </p>
+      <a href="#cta" class="btn-primary">今すぐ試す</a>
+    </div>
+    <div class="hero-image">
+      <img src="0bbe6e3b-6feb-4836-bdbe-35db5b60c32c.png" alt="20代の女性の為に準備しました">
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <div class="numbers">
+    <div class="number-item fade-in">
+      <div class="num">98<span class="unit">%</span></div>
+      <div class="label">使用者満足度</div>
+    </div>
+    <div class="numbers-divider"></div>
+    <div class="number-item fade-in">
+      <div class="num">15<span class="unit">万人</span></div>
+      <div class="label">累計お客様数</div>
+    </div>
+    <div class="numbers-divider"></div>
+    <div class="number-item fade-in">
+      <div class="num">No.<span class="unit" style="font-size:32px">1</span></div>
+      <div class="label">美容雑誌ランキング</div>
+    </div>
+    <div class="numbers-divider"></div>
+    <div class="number-item fade-in">
+      <div class="num">4<span class="unit">週間</span></div>
+      <div class="label">実感の目安</div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">FEATURES</div>
+    <h2 class="section-title">選ばれる3つの理由</h2>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">✦</div>
+        <h3>純天然成分</h3>
+        <p>世界中から厳選した植物エキスと天然成分のみを使用。肌への余計な負担をかけず、本来の美しさを引き出します。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">◈</div>
+        <h3>浸透テクノロジー</h3>
+        <p>独自の「ナノ浸透処方」により、有効成分が角質層の奥まで届きます。塗った瞬間から実感できる即効性。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">❋</div>
+        <h3>皮膚科医監修</h3>
+        <p>日本の皮膚科専門医と共同開発。敏感肌の方でも安心してお使いいただける低刺激処方です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-label">PRODUCTS</div>
+    <h2 class="section-title">人気アイテム</h2>
+
+    <!-- 商品写真：フィーチャード -->
+    <div class="product-featured">
+      <div class="product-featured-img fade-in">
+        <img src="9c382cf4-c795-4dfc-8145-a204fd0b64d8.png" alt="化粧水・乳液セット">
+      </div>
+      <div class="product-featured-content fade-in">
+        <h3>化粧水・乳液<br>スターターセット</h3>
+        <p>
+          毎日のスキンケアで、うるおいに満ちた素肌へ。<br>
+          うるおいを与える「化粧水」と、しっかり閉じ込める「乳液」を<br>
+          セットでご用意しました。無香料・無着色・パラベンフリー処方。
+        </p>
+        <div class="product-tags">
+          <span class="product-tag">無香料</span>
+          <span class="product-tag">無着色</span>
+          <span class="product-tag">パラベンフリー</span>
+        </div>
+        <div class="product-set-price">¥14,800<span>(税込)</span></div>
+        <div class="product-set-note">※ 化粧水 150mL + 乳液 150mL</div>
+        <a href="#cta" class="btn-primary">セットで購入する</a>
+      </div>
+    </div>
+
+    <!-- 個別商品カード -->
+    <div class="products-grid">
+      <div class="product-card fade-in">
+        <div class="product-badge">BEST SELLER</div>
+        <h3>化粧水</h3>
+        <p class="product-desc">角質層のすみずみまでうるおいを届け、モチを育み、みずみずしい素肌に整えます。</p>
+        <div class="product-price">¥7,800<span>(税込) 150mL</span></div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-badge">NEW</div>
+        <h3>乳液</h3>
+        <p class="product-desc">肌をやさしく包み込み、うるおいを守り、やわらかくなめらかな素肌に整えます。</p>
+        <div class="product-price">¥7,800<span>(税込) 150mL</span></div>
+      </div>
+      <div class="product-card fade-in">
+        <h3>お得なセット</h3>
+        <p class="product-desc">化粧水＋乳液の2点セット。単品購入より¥800お得。初めての方にもおすすめ。</p>
+        <div class="product-price">¥14,800<span>(税込)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section class="ingredients" id="ingredients">
+    <div class="ingredients-inner">
+      <div class="ingredients-visual fade-in">
+        <div class="ingredients-circle">
+          <div class="ingredients-circle-text">NATURAL<br>INGREDIENTS</div>
+          <div class="ingredients-circle-sub">天然由来成分 95%以上</div>
+        </div>
+      </div>
+      <div class="ingredients-content fade-in">
+        <div class="section-label">INGREDIENTS</div>
+        <h2 class="section-title">こだわりの成分</h2>
+        <ul class="ingredients-list">
+          <li>
+            <div>
+              <strong>モロッコ産アルガンオイル</strong>
+              <span>「液体の黄金」と称される希少な植物オイル。ビタミンEが豊富で、深い保湿と肌のバリア機能をサポート。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>ヒアルロン酸Na（3種）</strong>
+              <span>分子量の異なる3種のヒアルロン酸を配合。肌表面から深部まで、多層的に水分を補給します。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>プロバンス産ラベンダーエキス</strong>
+              <span>肌の炎症を穏やかにし、ストレスで疲弊した肌を落ち着かせます。上質な香りでリラックス効果も。</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>コウジ酸・ビタミンC誘導体</strong>
+              <span>メラニン生成を抑制し、透明感のある明るい素肌へ。しみ・そばかすのケアにも効果的。</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="section-label" style="color:#d4748a">REVIEWS</div>
+    <h2 class="section-title">お客様の声</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>使い始めて1ヶ月でシミが薄くなり、肌のトーンが明るくなりました。テクスチャーが軽くてベタつかないのも気に入っています。</p>
+        <div class="testimonial-author">M.K. 38歳 会社員</div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>敏感肌で今まで色々試してきましたが、こちらは刺激が少なく続けやすいです。乾燥が気にならなくなり、メイクのりも格段に上がりました。</p>
+        <div class="testimonial-author">Y.T. 44歳 主婦</div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>香りが上品でスキンケアタイムが至福のひとときになりました。肌がふっくらして、友人にも若返ったと言われました。</p>
+        <div class="testimonial-author">A.N. 52歳 自営業</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <h2 class="fade-in">あなたの美しさを、<br>もっと輝かせよう。</h2>
+    <p class="fade-in">初回限定30%OFF ＋ 送料無料でお試しいただけます</p>
+    <div class="cta-buttons fade-in">
+      <a href="#" class="btn-white">今すぐ購入する</a>
+      <a href="#" class="btn-outline-white">詳細を見る</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">LUMIÈRE</div>
+    <p>© 2026 LUMIÈRE. All rights reserved.</p>
+    <nav>
+      <a href="#">特定商取引法</a>
+      <a href="#" style="margin-left:24px">プライバシー</a>
+      <a href="#" style="margin-left:24px">お問い合わせ</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
